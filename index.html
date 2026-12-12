@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مأموریت نجات شهر جمله‌ها</title>
+<style>
+:root{
+  --blue:#2a5bff; --blue-d:#1738b8; --turq:#16c7c0; --turq-d:#0a8f8a;
+  --orange:#ff8a1f; --orange-d:#c65f00; --yellow:#ffd23f; --green:#22b866; --green-d:#0e7a45;
+  --purple:#8a4fff; --purple-d:#5a28c4; --red:#ff4b4b; --red-d:#b51f1f;
+  --ink:#14214d; --paper:#fffdf6;
+  --font:"Vazirmatn","Vazir","IRANSansX","IRANSans","Samim","Shabnam","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);color:var(--ink);min-height:100vh;background:#1738b8;overflow-x:hidden;direction:rtl;line-height:1.7}
+button{font-family:inherit;cursor:pointer;border:0;color:inherit;-webkit-tap-highlight-color:transparent}
+input{font-family:inherit}
+:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px var(--blue)}
+[hidden]{display:none!important}
+
+/* ---------- background ---------- */
+#bg{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,#1a3fc9 0%,#2a7bff 45%,#17c7c0 100%)}
+#bg svg{width:100%;height:100%;display:block}
+.cloud{animation:drift 60s linear infinite}
+.cloud.c2{animation-duration:90s;animation-delay:-30s}
+.cloud.c3{animation-duration:75s;animation-delay:-55s}
+@keyframes drift{from{transform:translateX(-300px)}to{transform:translateX(1500px)}}
+.twinkle{animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+
+#app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;padding-bottom:84px}
+
+/* ---------- top bar ---------- */
+#topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 16px;background:rgba(14,28,100,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:3px solid rgba(255,255,255,.18)}
+#topbar .brand{font-weight:900;color:#fff;font-size:1.05rem;display:flex;align-items:center;gap:8px;margin-inline-end:auto}
+#topbar .brand i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(#ffd23f,#ff8a1f);font-style:normal;box-shadow:0 3px 0 #b85f00}
+.tb{min-height:44px;padding:0 16px;border-radius:14px;font-weight:800;font-size:.95rem;color:#fff;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.3);transition:transform .15s,background .15s}
+.tb:hover{background:rgba(255,255,255,.3);transform:translateY(-2px)}
+.tb[aria-pressed="false"]{opacity:.65}
+.tb.icon{padding:0;width:46px;font-size:1.3rem}
+
+/* ---------- screens ---------- */
+main{flex:1;display:flex}
+.screen{display:none;width:100%;max-width:1100px;margin:0 auto;padding:18px 16px 24px}
+.screen.active{display:block;animation:enter .5s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes enter{from{opacity:0;transform:scale(.96) translateY(14px)}to{opacity:1;transform:none}}
+
+.card{background:var(--paper);border-radius:28px;padding:24px;box-shadow:0 8px 0 rgba(10,25,90,.28),0 24px 50px rgba(5,15,70,.35);border:4px solid #fff}
+h1,h2,h3{line-height:1.5}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:10px 30px;border-radius:20px;font-weight:900;font-size:1.2rem;color:#fff;background:linear-gradient(#ffa53a,#ff7a00);box-shadow:0 6px 0 var(--orange-d),0 14px 24px rgba(255,122,0,.35);transition:transform .12s,box-shadow .12s,filter .15s}
+.btn:hover{filter:brightness(1.07);transform:translateY(-2px)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--orange-d)}
+.btn.green{background:linear-gradient(#37d985,#12a357);box-shadow:0 6px 0 var(--green-d),0 14px 24px rgba(18,163,87,.35)}
+.btn.blue{background:linear-gradient(#4f82ff,#2a5bff);box-shadow:0 6px 0 var(--blue-d),0 14px 24px rgba(42,91,255,.35)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 6px 0 #c3cbe8}
+.btn.red{background:linear-gradient(#ff7676,#e63a3a);box-shadow:0 6px 0 var(--red-d)}
+.btn.big{min-height:74px;font-size:1.65rem;padding:10px 46px;border-radius:26px}
+.btn.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+
+/* ---------- start ---------- */
+#screen-start{display:none;align-items:center;justify-content:center}
+#screen-start.active{display:flex}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:center;width:100%}
+.hero .card{padding:34px 30px;text-align:center}
+.game-title{font-size:clamp(2rem,5.4vw,3.6rem);font-weight:900;line-height:1.35;color:var(--blue-d);text-shadow:0 3px 0 #ffd23f}
+.game-sub{font-size:clamp(1.05rem,2.4vw,1.4rem);font-weight:800;color:var(--purple-d);margin-top:4px}
+.welcome{margin:18px 0 4px;font-size:clamp(1.3rem,3vw,1.8rem);font-weight:900;color:var(--orange-d)}
+.ready{font-size:1.1rem;font-weight:700;color:#41507f}
+.name-row{margin:22px auto 8px;max-width:420px;text-align:right}
+.name-row label{display:block;font-weight:800;margin-bottom:6px}
+.name-row input{width:100%;min-height:58px;font-size:1.3rem;font-weight:700;border-radius:18px;border:4px solid #b9c6ff;padding:8px 18px;background:#fff;color:var(--ink);text-align:right}
+.name-row input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 5px rgba(42,91,255,.25)}
+.name-err{color:var(--red-d);font-weight:800;min-height:1.6em;margin-top:4px}
+.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
+.credit-plaque{display:inline-flex;flex-direction:column;align-items:center;margin-top:20px;padding:8px 26px;border-radius:18px;background:linear-gradient(#fff6c9,#ffe27a);border:3px solid #e7b422;font-weight:900;color:#6a4300;line-height:1.5;box-shadow:0 4px 0 #c28d0f}
+.credit-plaque span:last-child{font-size:.92rem;font-weight:700}
+.hero-art{display:flex;flex-direction:column;align-items:center;gap:6px}
+.hero-art .explorer{width:min(260px,60vw);filter:drop-shadow(0 14px 12px rgba(0,0,0,.3))}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.wave{animation:wave 1.4s ease-in-out infinite;transform-origin:100px 92px}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+.hero-bubble{background:#fff;border-radius:22px;padding:10px 18px;font-weight:800;position:relative;box-shadow:0 6px 0 rgba(0,0,0,.15);text-align:center}
+.hero-bubble::after{content:"";position:absolute;bottom:-14px;left:50%;margin-left:-12px;border:12px solid transparent;border-top-color:#fff;border-bottom:0}
+
+/* ---------- map ---------- */
+.map-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.map-head h2{color:#fff;font-size:clamp(1.3rem,3vw,1.9rem);font-weight:900;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px;border-radius:999px;background:#fff;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.chip b{font-size:1.25rem;color:var(--blue-d);min-width:1.4em;text-align:center}
+.chip.ok b{color:var(--green-d)}.chip.bad b{color:var(--red-d)}
+.chip.pop b{animation:popnum .5s}
+@keyframes popnum{0%{transform:scale(1)}40%{transform:scale(1.7);color:var(--orange)}100%{transform:scale(1)}}
+.mapboard{border-radius:32px;padding:20px;border:5px solid #f0d48a;background:
+  radial-gradient(circle at 12% 10%,rgba(255,255,255,.5),transparent 40%),
+  repeating-linear-gradient(45deg,rgba(150,100,20,.05) 0 14px,transparent 14px 28px),
+  linear-gradient(135deg,#fff1c2,#f7dc95);
+  box-shadow:0 8px 0 #b78a22,0 24px 50px rgba(5,15,70,.4);position:relative}
+.mapboard::before{content:"🧭";position:absolute;top:-26px;left:20px;font-size:2.6rem;filter:drop-shadow(0 4px 0 rgba(0,0,0,.2));animation:bob 4s ease-in-out infinite}
+.mapbar{height:16px;border-radius:99px;background:rgba(0,0,0,.14);overflow:hidden;margin-bottom:16px}
+.mapbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffd23f,#ff8a1f);transition:width .8s}
+.nodes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.node{position:relative;text-align:right;display:flex;flex-direction:column;background:#fff;border-radius:24px;overflow:hidden;border:4px solid #fff;box-shadow:0 7px 0 var(--c2),0 16px 26px rgba(0,0,0,.25);transition:transform .15s}
+.node:hover:not(.locked){transform:translateY(-5px) rotate(-.4deg)}
+.node .art{aspect-ratio:400/200;overflow:hidden;background:var(--c1)}
+.node .art svg{width:100%;height:100%;display:block}
+.node .info{padding:12px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.node .num{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--c2);color:#fff;font-weight:900;font-size:1.3rem;border:3px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.25);z-index:2}
+.node h3{font-size:1.2rem;font-weight:900;color:var(--c2)}
+.pips{display:flex;gap:5px;flex-wrap:wrap}
+.pip{width:18px;height:18px;border-radius:50%;background:#dfe4f5;border:2px solid #c3cbe8}
+.pip.ok{background:#2ecf7a;border-color:#128a4a}.pip.bad{background:#ff6b6b;border-color:#b51f1f}
+.node .st{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:.95rem}
+.node .stars{letter-spacing:2px;font-size:1.2rem}
+.tag{display:inline-block;padding:2px 12px;border-radius:99px;background:var(--c2);color:#fff;font-weight:800;font-size:.85rem}
+.node.locked{filter:grayscale(.85) brightness(.9);cursor:not-allowed}
+.node.locked::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:3.6rem;background:rgba(20,33,77,.38);z-index:3}
+.node.final{grid-column:1/-1}
+.node.final .art{aspect-ratio:400/120}
+.node.final .art svg{height:100%}
+.node.done::before{content:"✔";position:absolute;top:10px;left:10px;width:40px;height:40px;border-radius:50%;background:#2ecf7a;color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.3rem;border:3px solid #fff;z-index:2}
+
+/* ---------- intro ---------- */
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.intro .art{border-radius:24px;overflow:hidden;border:4px solid #fff;box-shadow:0 7px 0 var(--c2);background:var(--c1);min-height:220px}
+.intro .art svg{width:100%;height:100%;display:block}
+.intro h2{font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:900;color:var(--c2)}
+.intro .def{font-size:1.25rem;font-weight:700;margin:8px 0 12px}
+.example{background:#fff;border:3px dashed var(--c2);border-radius:20px;padding:12px 18px;margin:8px 0}
+.example small{color:var(--c2);font-weight:800}
+.example p{font-size:1.5rem;font-weight:900}
+.tip{background:rgba(255,210,63,.35);border-radius:16px;padding:10px 16px;font-weight:700;margin:10px 0}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+
+/* ---------- quiz ---------- */
+#screen-quiz{--c1:#22b866;--c2:#0e7a45}
+.hud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.hud .stage{background:linear-gradient(var(--c1),var(--c2));color:#fff;margin-inline-end:auto}
+.hud .stage b{color:#fff;font-size:1.05rem;text-align:right}
+.pbar{position:relative;height:30px;border-radius:99px;background:rgba(255,255,255,.35);border:3px solid #fff;overflow:hidden;margin-bottom:14px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.pbar #pFill{height:100%;width:0;background:linear-gradient(90deg,var(--c1),#ffd23f);border-radius:99px;transition:width .6s cubic-bezier(.2,.9,.3,1.2)}
+.pbar #pText{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;color:var(--ink);font-size:.95rem;text-shadow:0 0 6px #fff}
+.qwrap{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:end;margin-bottom:16px}
+.qwrap .who{width:150px}
+.qwrap .who svg{width:100%;filter:drop-shadow(0 8px 6px rgba(0,0,0,.25))}
+.bubble{position:relative;background:#fff;border-radius:30px;padding:26px 28px;min-height:170px;display:grid;place-items:center;text-align:center;border:5px solid var(--c1);box-shadow:0 8px 0 var(--c2),0 20px 34px rgba(0,0,0,.25)}
+.bubble::after{content:"";position:absolute;right:-24px;bottom:34px;border:14px solid transparent;border-left-color:var(--c1);border-right:0;transform:scaleX(-1)}
+.bubble .tagline{position:absolute;top:-16px;right:24px;background:var(--c1);color:#fff;font-weight:900;padding:2px 16px;border-radius:99px;font-size:.92rem;border:3px solid #fff}
+#qText{font-size:clamp(1.55rem,4.4vw,2.7rem);font-weight:900;line-height:1.9;color:var(--ink)}
+.bubble.wrongshake{animation:shake .5s}
+#burst{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;z-index:3}
+.okpop{display:grid;place-items:center;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#5df0a2,#12a357);color:#fff;font-size:4.2rem;font-weight:900;border:6px solid #fff;box-shadow:0 0 0 10px rgba(46,207,122,.4),0 0 60px rgba(46,207,122,.9);animation:okpop 1.1s forwards}
+@keyframes okpop{0%{transform:scale(0) rotate(-40deg);opacity:0}35%{transform:scale(1.2) rotate(6deg);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(1.15);opacity:0}}
+.floatpts{position:absolute;top:18%;font-weight:900;font-size:2rem;color:var(--green-d);animation:flt 1.2s forwards;text-shadow:0 2px 0 #fff}
+@keyframes flt{from{transform:translateY(0);opacity:1}to{transform:translateY(-70px);opacity:0}}
+.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.ans{min-height:84px;border-radius:24px;font-size:clamp(1.35rem,3.4vw,1.9rem);font-weight:900;color:#fff;background:linear-gradient(var(--a1),var(--a2));box-shadow:0 7px 0 var(--a3),0 16px 24px rgba(0,0,0,.25);transition:transform .12s,box-shadow .12s,filter .2s,opacity .2s;display:flex;align-items:center;justify-content:center;gap:12px;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.ans:hover:not(:disabled){transform:translateY(-4px);filter:brightness(1.08)}
+.ans:active:not(:disabled){transform:translateY(5px);box-shadow:0 2px 0 var(--a3)}
+.ans .k{width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.28);display:grid;place-items:center;font-size:1.1rem}
+.ans[data-t="khabari"]{--a1:#37d985;--a2:#12a357;--a3:#0b6e3b}
+.ans[data-t="porseshi"]{--a1:#5b8dff;--a2:#2a5bff;--a3:#16339f}
+.ans[data-t="atefi"]{--a1:#ffb02e;--a2:#ff7a00;--a3:#b45300}
+.ans[data-t="amri"]{--a1:#a678ff;--a2:#7a3df0;--a3:#4a1eab}
+.ans:disabled{cursor:default}
+.ans.dim{opacity:.4;filter:grayscale(.5)}
+.ans.right{outline:6px solid #fff;box-shadow:0 0 0 12px #2ecf7a,0 0 40px #2ecf7a;animation:pulse .8s 2}
+.ans.wrong{background:linear-gradient(#ff7676,#d93030);--a3:#8a1212;animation:shake .5s}
+.fb{margin-top:18px;border-radius:26px;padding:18px 22px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;border:5px solid #fff;animation:enter .4s}
+.fb.ok{background:linear-gradient(135deg,#d5ffe6,#a8f3c8);box-shadow:0 7px 0 #1a9a58}
+.fb.bad{background:linear-gradient(135deg,#fff0d4,#ffd7a6);box-shadow:0 7px 0 #d68a1a}
+.fb .ico{font-size:3rem;line-height:1}
+.fb h3{font-size:1.4rem;font-weight:900}
+.fb.ok h3{color:var(--green-d)}.fb.bad h3{color:var(--orange-d)}
+.fb p{font-weight:700;font-size:1.08rem}
+.fb .pts{font-weight:900;color:var(--green-d)}
+
+/* ---------- overlay / modal ---------- */
+.overlay,.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(8,16,70,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.dialog{background:var(--paper);border-radius:32px;padding:26px 28px;max-width:560px;width:100%;text-align:center;border:5px solid #fff;box-shadow:0 10px 0 rgba(0,0,0,.25),0 30px 60px rgba(0,0,0,.5);animation:enter .5s cubic-bezier(.2,.9,.3,1.3);max-height:94vh;overflow:auto}
+.dialog h2{font-size:1.8rem;font-weight:900;color:var(--c2,var(--blue-d))}
+.dialog .bonus{display:inline-block;margin:8px 0;padding:4px 18px;border-radius:99px;background:linear-gradient(#ffe27a,#ffb02e);font-weight:900;color:#6a3d00;box-shadow:0 4px 0 #c27a00}
+.chest{width:190px;margin:0 auto;display:block;overflow:visible}
+.chest .lid{transform-origin:140px 62px;transition:transform .8s .5s cubic-bezier(.3,1.6,.5,1)}
+.chest.open .lid{transform:rotate(-34deg) translateY(-6px)}
+.chest .glow{opacity:0;transition:opacity .8s .6s}
+.chest.open .glow{opacity:1}
+.chest.open .loot{animation:loot 1.6s .8s infinite}
+@keyframes loot{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.starsrow{display:flex;justify-content:center;gap:6px;margin:6px 0}
+.starsrow svg{width:64px;height:64px;opacity:0;transform:scale(0) rotate(-120deg);animation:starin .7s forwards}
+.starsrow svg:nth-child(1){animation-delay:.9s}.starsrow svg:nth-child(2){animation-delay:1.2s}.starsrow svg:nth-child(3){animation-delay:1.5s}
+.starsrow svg.off{filter:grayscale(1) opacity(.4)}
+@keyframes starin{to{opacity:1;transform:scale(1) rotate(0)}}
+.badge-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 18px;border-radius:99px;background:var(--c2,var(--blue-d));color:#fff;font-weight:900;font-size:1.1rem;border:3px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+
+/* ---------- final ---------- */
+.final-top{text-align:center}
+.final-top h2{font-size:clamp(1.6rem,4.4vw,2.6rem);font-weight:900;color:var(--green-d);text-shadow:0 3px 0 #ffd23f}
+.final-grid{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:center;margin:16px 0}
+.medalbox{text-align:center}
+.medal{width:210px;filter:drop-shadow(0 10px 8px rgba(0,0,0,.3));animation:bob 3.4s ease-in-out infinite}
+.medalbox h3{font-size:1.5rem;font-weight:900}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:#fff;border-radius:20px;padding:10px 8px;text-align:center;border:3px solid #dbe3ff;box-shadow:0 5px 0 #c3cbe8}
+.stat b{display:block;font-size:2rem;line-height:1.3;color:var(--blue-d)}
+.stat span{font-weight:800;font-size:.95rem}
+.stat.ok b{color:var(--green-d)}.stat.bad b{color:var(--red-d)}.stat.gold b{color:var(--orange-d)}
+.sec-title{font-weight:900;font-size:1.25rem;margin:16px 0 8px}
+.achs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.ach{text-align:center;padding:10px 4px;border-radius:18px;background:#fff;border:3px solid var(--c2);font-weight:800;font-size:.88rem;line-height:1.4}
+.ach .em{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 4px;border-radius:50%;background:linear-gradient(var(--c1),var(--c2));font-size:1.7rem;border:3px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.ach.lock{filter:grayscale(1);opacity:.55}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sumrow{background:#fff;border-radius:18px;padding:10px 14px;border:3px solid var(--c2)}
+.sumrow header{display:flex;justify-content:space-between;font-weight:900}
+.sumrow .bar{height:12px;border-radius:99px;background:#e6e9f7;margin:6px 0;overflow:hidden}
+.sumrow .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2));border-radius:99px}
+.sumrow p{font-size:.92rem;font-weight:700;color:#41507f}
+
+/* ---------- review ---------- */
+.rev-item{background:#fff;border-radius:20px;padding:14px 18px;margin-bottom:12px;border-inline-start:10px solid var(--red)}
+.rev-item .s{font-size:1.35rem;font-weight:900}
+.rev-item .a{font-weight:800;margin-top:4px}
+.rev-item .a .w{color:var(--red-d)}.rev-item .a .r{color:var(--green-d)}
+.rev-item .e{font-weight:700;color:#41507f}
+
+/* ---------- credit footer / toast ---------- */
+#credit{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;pointer-events:none;padding:0 10px 10px}
+#credit div{pointer-events:auto;display:flex;gap:14px;align-items:center;padding:6px 24px;border-radius:99px;background:linear-gradient(#fff6c9,#ffe27a);border:3px solid #e7b422;box-shadow:0 5px 0 #c28d0f,0 12px 20px rgba(0,0,0,.25);font-weight:900;color:#6a4300;font-size:.98rem}
+#credit .sep{width:6px;height:6px;border-radius:50%;background:#c28d0f}
+#toast{position:fixed;top:78px;left:50%;transform:translateX(-50%);z-index:70;background:#14214d;color:#fff;padding:10px 22px;border-radius:99px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:enter .3s}
+#confetti{position:fixed;inset:0;z-index:80;pointer-events:none;width:100%;height:100%}
+
+/* ---------- responsive ---------- */
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr}.hero-art{order:-1}
+  .hero-art .explorer{width:150px}.hero-bubble{display:none}
+  .intro{grid-template-columns:1fr}
+  .final-grid{grid-template-columns:1fr}
+  .achs{grid-template-columns:repeat(3,1fr)}
+  .sum{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .nodes{grid-template-columns:1fr}
+  .qwrap{grid-template-columns:1fr}
+  .qwrap .who{display:none}
+  .bubble::after{display:none}
+  .answers{gap:10px}
+  .fb{grid-template-columns:1fr;text-align:center}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .tb .lbl{display:none}
+  .tb{padding:0 12px}
+  #credit div{padding:4px 14px;font-size:.85rem;gap:8px}
+  .card{padding:16px}
+  #topbar .brand span{display:none}
+}
+@media (min-width:1500px){
+  html{font-size:19px}
+  .screen{max-width:1400px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* ---------- print ---------- */
+#printReport{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  html,body{background:#fff!important;overflow:visible!important;font-size:12pt}
+  #bg,#app,#credit,#confetti,.overlay,.modal,#toast{display:none!important}
+  #printReport{display:block!important;color:#000;direction:rtl;font-family:var(--font)}
+  #printReport h1{font-size:20pt;text-align:center;border-bottom:3px double #000;padding-bottom:6px;margin-bottom:10px}
+  #printReport h2{font-size:13pt;margin:14px 0 6px;border-inline-start:6px solid #000;padding-inline-start:8px}
+  #printReport table{width:100%;border-collapse:collapse;margin:6px 0}
+  #printReport th,#printReport td{border:1px solid #444;padding:5px 8px;text-align:right;font-size:11pt}
+  #printReport th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printReport .meta{display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px}
+  #printReport .big{font-size:15pt;font-weight:900;text-align:center;margin:8px 0;padding:8px;border:3px solid #000;border-radius:10px}
+  #printReport .cr{margin-top:18px;text-align:center;font-weight:900;border-top:2px solid #000;padding-top:8px}
+  #printReport tr{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div id="bg" aria-hidden="true"></div>
+
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><i aria-hidden="true">★</i><span>مأموریت نجات شهر جمله‌ها</span></div>
+    <button class="tb" id="btnMap" hidden><span aria-hidden="true">🗺️</span> <span class="lbl">نقشه</span></button>
+    <button class="tb" id="btnRestart" hidden><span aria-hidden="true">🔄</span> <span class="lbl">شروع دوباره</span></button>
+    <button class="tb icon" id="btnSound" aria-pressed="true" title="صدا روشن/خاموش" aria-label="صدا">🔊</button>
+    <button class="tb icon" id="btnMusic" aria-pressed="false" title="موسیقی پس‌زمینه" aria-label="موسیقی">🎵</button>
+  </header>
+
+  <main>
+    <!-- START -->
+    <section id="screen-start" class="screen active" aria-label="صفحه‌ی خوش‌آمدگویی">
+      <div class="hero">
+        <div class="card">
+          <h1 class="game-title">مأموریت نجات شهر جمله‌ها</h1>
+          <p class="game-sub">ماجراجویی در دنیای چهار نوع جمله</p>
+          <h2 class="welcome">به شهر جمله‌ها خوش آمدی!</h2>
+          <p class="ready">آماده‌ای چهار سرزمین جمله‌ها را نجات بدهی؟</p>
+          <div class="name-row" id="nameRow">
+            <label for="nameInput">نام خودت را بنویس:</label>
+            <input id="nameInput" type="text" maxlength="30" autocomplete="off" placeholder="مثلاً: علی رضایی">
+            <div class="name-err" id="nameErr" role="alert"></div>
+          </div>
+          <button class="btn big green pulse" id="btnStart">شروع ماجراجویی</button>
+          <div><div class="credit-plaque"><span>طراح: امید زمانی</span><span>معلم کلاس پنجم</span></div></div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-bubble">من راهنمای تو هستم! بیا شهر را نجات بدهیم.</div>
+          <div class="bob" data-explorer></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAP -->
+    <section id="screen-map" class="screen" aria-label="نقشه‌ی ماجراجویی">
+      <div class="map-head">
+        <h2 id="mapHello">نقشه‌ی ماجراجویی</h2>
+        <div class="chips">
+          <div class="chip"><span>امتیاز</span><b id="mScore">۰</b></div>
+          <div class="chip ok"><span>درست</span><b id="mOk">۰</b></div>
+          <div class="chip bad"><span>نادرست</span><b id="mBad">۰</b></div>
+        </div>
+      </div>
+      <div class="mapboard">
+        <div class="mapbar" role="progressbar" aria-label="پیشرفت کلی" aria-valuemin="0" aria-valuemax="5"><i id="mapFill"></i></div>
+        <div class="nodes" id="nodes"></div>
+      </div>
+    </section>
+
+    <!-- INTRO -->
+    <section id="screen-intro" class="screen" aria-label="معرفی سرزمین">
+      <div class="card intro" id="introCard"></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="screen-quiz" class="screen" aria-label="مرحله‌ی بازی">
+      <div class="hud">
+        <div class="chip stage"><b id="qStage"></b></div>
+        <div class="chip" id="chipScore"><span>امتیاز</span><b id="hScore">۰</b></div>
+        <div class="chip ok"><span>درست</span><b id="hOk">۰</b></div>
+        <div class="chip bad"><span>نادرست</span><b id="hBad">۰</b></div>
+      </div>
+      <div class="pbar" role="progressbar" aria-label="پیشرفت مرحله"><div id="pFill"></div><span id="pText"></span></div>
+      <div class="qwrap">
+        <div class="who bob" data-explorer></div>
+        <div class="bubble" id="bubble">
+          <span class="tagline">نوع این جمله چیست؟</span>
+          <p id="qText"></p>
+          <div id="burst"></div>
+        </div>
+      </div>
+      <div class="answers" id="answers">
+        <button class="ans" data-t="khabari"><span class="k">۱</span>خبری</button>
+        <button class="ans" data-t="porseshi"><span class="k">۲</span>پرسشی</button>
+        <button class="ans" data-t="atefi"><span class="k">۳</span>عاطفی</button>
+        <button class="ans" data-t="amri"><span class="k">۴</span>امری</button>
+      </div>
+      <div class="fb" id="fb" hidden aria-live="polite">
+        <div class="ico" id="fbIco"></div>
+        <div>
+          <h3 id="fbTitle"></h3>
+          <p id="fbAns"></p>
+          <p id="fbExp"></p>
+        </div>
+        <button class="btn blue" id="btnNext">سؤال بعدی</button>
+      </div>
+    </section>
+
+    <!-- FINAL -->
+    <section id="screen-final" class="screen" aria-label="کارنامه‌ی نهایی">
+      <div class="card" id="finalCard"></div>
+    </section>
+
+    <!-- REVIEW -->
+    <section id="screen-review" class="screen" aria-label="پاسخ‌های اشتباه">
+      <div class="card" id="reviewCard"></div>
+    </section>
+  </main>
+</div>
+
+<div id="credit"><div><span>طراح: امید زمانی</span><i class="sep"></i><span>معلم کلاس پنجم</span></div></div>
+<canvas id="confetti"></canvas>
+<div id="overlay" class="overlay" hidden></div>
+<div id="modal" class="modal" hidden></div>
+<div id="printReport"></div>
+<noscript><p style="position:relative;z-index:99;background:#fff;padding:20px;text-align:center">برای اجرای بازی باید جاوااسکریپت مرورگر روشن باشد.</p></noscript>
+
+<script>
+"use strict";
+
+/* =====================================================
+   ابزارهای کمکی
+===================================================== */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const fa = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+/* =====================================================
+   انواع جمله
+===================================================== */
+const ORDER = ["khabari","porseshi","atefi","amri"];
+const TYPES = {
+  khabari:{ label:"خبری", land:"سرزمین جمله‌های خبری", c1:"#22b866", c2:"#0e7a45", badge:"قهرمان خبرها", icon:"📰",
+    def:"جمله‌ای است که درباره‌ی چیزی خبر می‌دهد یا اطلاعاتی بیان می‌کند.", ex:"امروز هوا آفتابی است.",
+    tip:"از خودت بپرس: آیا این جمله چیزی را به من خبر می‌دهد؟",
+    story:"در جنگل سبز دانش، خبرها گم شده‌اند! جمله‌های خبری را پیدا کن و جنگل را نجات بده." },
+  porseshi:{ label:"پرسشی", land:"سرزمین جمله‌های پرسشی", c1:"#2a5bff", c2:"#16339f", badge:"کارآگاه پرسش‌ها", icon:"🔍",
+    def:"جمله‌ای است که در آن پرسشی مطرح می‌شود.", ex:"امروز به مدرسه رفتی؟",
+    tip:"از خودت بپرس: آیا این جمله از من جواب می‌خواهد؟",
+    story:"قلعه‌ی آبی پر از علامت سؤال است و رازهای زیادی دارد. کارآگاه پرسش‌ها باش!" },
+  atefi:{ label:"عاطفی", land:"سرزمین جمله‌های عاطفی", c1:"#ff9a1f", c2:"#b45300", badge:"استاد احساسات", icon:"🎉",
+    def:"جمله‌ای است که احساساتی مانند شادی، تعجب، ناراحتی یا شگفتی را بیان می‌کند.", ex:"چه روز زیبایی!",
+    tip:"از خودت بپرس: آیا گوینده احساس خودش را نشان می‌دهد؟",
+    story:"در جزیره‌ی احساسات، شادی و شگفتی در هوا پرواز می‌کنند. جمله‌های عاطفی را شناسایی کن!" },
+  amri:{ label:"امری", land:"سرزمین جمله‌های امری", c1:"#8a4fff", c2:"#4a1eab", badge:"فرمانده دستورها", icon:"📣",
+    def:"جمله‌ای است که در آن از کسی درخواست می‌شود کاری انجام دهد یا دستوری به او داده می‌شود.", ex:"کتابت را باز کن.",
+    tip:"از خودت بپرس: آیا از کسی می‌خواهد کاری انجام دهد؟",
+    story:"ایستگاه فرمان منتظر توست! دستورها را درست تشخیص بده تا پورتال باز شود." }
+};
+const FINAL = { land:"چالش نهایی فرمانده جمله‌ها", c1:"#ff4b4b", c2:"#b51f1f", badge:"فرمانده بزرگ شهر جمله‌ها", icon:"👑" };
+const CODE = {k:"khabari", q:"porseshi", e:"atefi", a:"amri"};
+
+/* =====================================================
+   بانک سؤال: ۶۴ جمله (۱۶ جمله برای هر نوع)
+===================================================== */
+const RAW = [
+ // ----- خبری -----
+ ["k","قطار با سرعت به سمت ایستگاه حرکت کرد.","خبر می‌دهد که قطار به سمت ایستگاه حرکت کرد."],
+ ["k","پدرم هر روز روزنامه می‌خواند.","کاری را که پدر هر روز انجام می‌دهد خبر می‌دهد."],
+ ["k","دانش‌آموزان در حیاط مدرسه بازی می‌کنند.","درباره‌ی کار دانش‌آموزان اطلاعات می‌دهد."],
+ ["k","زمین به دور خورشید می‌چرخد.","یک واقعیت علمی را بیان می‌کند."],
+ ["k","دیروز با دوستانم به کوه رفتیم.","از رویدادی که اتفاق افتاده خبر می‌دهد."],
+ ["k","خورشید هر روز از شرق طلوع می‌کند.","یک واقعیت طبیعی را به ما اطلاع می‌دهد."],
+ ["k","کتابخانه‌ی مدرسه‌ی ما صدها کتاب دارد.","اطلاعاتی درباره‌ی کتابخانه‌ی مدرسه می‌دهد."],
+ ["k","علی گل‌های باغچه را آب داد.","خبر می‌دهد که علی چه کاری انجام داد."],
+ ["k","در فصل بهار درختان شکوفه می‌دهند.","اطلاعاتی درباره‌ی درختان در بهار بیان می‌کند."],
+ ["k","تیم کلاس ما در مسابقه‌ی فوتبال برنده شد.","نتیجه‌ی یک مسابقه را خبر می‌دهد."],
+ ["k","من نمی‌دانم فردا باران می‌بارد یا نه.","گوینده سؤال نمی‌پرسد؛ فقط خبر می‌دهد که چیزی را نمی‌داند."],
+ ["k","مادربزرگم برای ما شیربرنج پخت.","خبر می‌دهد که مادربزرگ چه کاری کرد."],
+ ["k","ماه دور زمین می‌چرخد.","یک واقعیت علمی را بیان می‌کند."],
+ ["k","آب در صفر درجه یخ می‌زند.","اطلاعات علمی می‌دهد."],
+ ["k","برادرم دیروز یک دوچرخه‌ی تازه خرید.","از کاری که برادر انجام داده خبر می‌دهد."],
+ ["k","معلم گفت که فردا امتحان علوم داریم.","گزارشی از حرف معلم می‌دهد و خبر را به ما می‌رساند."],
+ // ----- پرسشی -----
+ ["q","آیا امروز مسابقه‌ی فوتبال داریم؟","پرسشی مطرح می‌کند و پاسخ (بله یا خیر) می‌خواهد."],
+ ["q","چرا پرندگان در فصل پاییز مهاجرت می‌کنند؟","درباره‌ی دلیل یک کار پرسش می‌کند و پاسخ می‌خواهد."],
+ ["q","آیا کتاب داستانت را خوانده‌ای؟","از شنونده می‌پرسد و جواب می‌خواهد."],
+ ["q","امروز به مدرسه رفتی؟","با اینکه «آیا» ندارد، پرسش مطرح می‌کند و جواب می‌خواهد."],
+ ["q","مداد من کجاست؟","درباره‌ی جای یک چیز پرسش می‌کند."],
+ ["q","فردا چه ساعتی به اردو می‌رویم؟","درباره‌ی زمان اردو پرسش می‌کند."],
+ ["q","کدام سیاره از همه بزرگ‌تر است؟","پرسشی مطرح می‌کند که پاسخ می‌خواهد."],
+ ["q","تو چند سال داری؟","درباره‌ی سن شنونده پرسش می‌کند."],
+ ["q","چه کسی در را باز کرد؟","درباره‌ی یک شخص پرسش می‌کند و پاسخ می‌خواهد."],
+ ["q","دوستت از کدام شهر آمده است؟","درباره‌ی شهر دوست پرسش می‌کند."],
+ ["q","چگونه می‌توان از آب بیشتر مراقبت کرد؟","پرسش مطرح می‌کند و راه‌حل می‌خواهد."],
+ ["q","ساعت چند شد؟","درباره‌ی زمان پرسش می‌کند."],
+ ["q","فردا مهمان داریم؟","بدون واژه‌ی پرسشی هم، پرسش است و جواب می‌خواهد."],
+ ["q","چند نفر در تیم شما بازی می‌کنند؟","درباره‌ی تعداد پرسش می‌کند."],
+ ["q","باران از کجا می‌آید؟","درباره‌ی منشأ باران پرسش می‌کند."],
+ ["q","این مسئله را چگونه حل کردی؟","درباره‌ی روش حل مسئله پرسش می‌کند."],
+ // ----- عاطفی -----
+ ["e","چه منظره‌ی زیبایی است!","احساس شگفتی و لذت از زیبایی منظره را نشان می‌دهد."],
+ ["e","چه گل‌های رنگارنگی!","شگفتی و شادی گوینده را بیان می‌کند."],
+ ["e","وای، چه اتفاق جالبی!","تعجب و شگفتی را نشان می‌دهد."],
+ ["e","آفرین بر تو!","احساس تحسین و شادی را بیان می‌کند."],
+ ["e","به به، چه بوی خوبی!","احساس خوشحالی از یک بوی خوب را نشان می‌دهد."],
+ ["e","چقدر از دیدن دوستم خوشحالم!","احساس شادی گوینده را بیان می‌کند."],
+ ["e","ای کاش تعطیلات هرگز تمام نمی‌شد!","آرزو و دلتنگی گوینده را نشان می‌دهد."],
+ ["e","وای، پایم خیلی درد گرفت!","احساس ناراحتی و درد را بیان می‌کند."],
+ ["e","عجب هوای دل‌انگیزی!","احساس لذت و تعجب را نشان می‌دهد."],
+ ["e","چه ستاره‌های درخشانی!","شگفتی از دیدن ستاره‌ها را بیان می‌کند."],
+ ["e","چقدر دلم برای مادربزرگ تنگ شده است!","احساس دلتنگی گوینده را بیان می‌کند."],
+ ["e","خدایا، چه دریای بزرگی!","شگفتی از بزرگی دریا را نشان می‌دهد."],
+ ["e","ای جان، چه کادوی قشنگی!","شادی و تعجب از دیدن هدیه را بیان می‌کند."],
+ ["e","چه صدای قشنگی!","احساس لذت از شنیدن یک صدا را نشان می‌دهد."],
+ ["e","عجب بازی هیجان‌انگیزی بود!","هیجان و شادی گوینده را بیان می‌کند."],
+ ["e","افسوس، مسابقه را باختیم!","احساس ناراحتی و حسرت را نشان می‌دهد."],
+ // ----- امری -----
+ ["a","لطفاً درختان را آبیاری کن.","از شنونده می‌خواهد کاری انجام دهد."],
+ ["a","وسایلت را مرتب کن.","دستوری برای مرتب کردن وسایل می‌دهد."],
+ ["a","به حرف‌های دوستت خوب گوش بده.","از شنونده می‌خواهد کاری انجام دهد."],
+ ["a","کتابت را باز کن.","دستوری برای باز کردن کتاب می‌دهد."],
+ ["a","پنجره را ببند.","با اینکه علامت تعجب ندارد، دستور می‌دهد."],
+ ["a","قبل از غذا خوردن دست‌هایت را بشور.","از شنونده می‌خواهد کاری انجام دهد."],
+ ["a","در کلاس آرام باش!","دستوری برای رفتار در کلاس می‌دهد."],
+ ["a","زباله‌ها را داخل سطل بینداز.","دستور انجام یک کار را می‌دهد."],
+ ["a","زود بیا که دیر می‌شود!","از شنونده می‌خواهد زودتر بیاید."],
+ ["a","تکالیفت را به موقع انجام بده.","دستوری برای انجام تکلیف می‌دهد."],
+ ["a","به پدربزرگ سلام کن.","از شنونده می‌خواهد کاری انجام دهد."],
+ ["a","از خیابان با احتیاط عبور کن.","دستور و توصیه‌ای برای انجام کاری می‌دهد."],
+ ["a","توپ را به من پاس بده!","از شنونده می‌خواهد کاری انجام دهد."],
+ ["a","لطفاً چراغ را خاموش کنید.","درخواست انجام یک کار است."],
+ ["a","صبح زود از خواب بیدار شو.","دستوری برای انجام یک کار می‌دهد."],
+ ["a","با دقت به سؤال‌ها پاسخ بدهید.","از شنوندگان می‌خواهد کاری انجام دهند."]
+];
+const BANK = RAW.map((r,i)=>({id:i, type:CODE[r[0]], text:r[1], exp:r[2]}));
+
+/* =====================================================
+   وضعیت بازی
+===================================================== */
+let S = null;
+let shownScore = 0;
+function newState(name){
+  S = { name:name||"", score:0, correct:0, wrong:0, n:0, used:new Set(), log:[], finished:false,
+        stages:{}, stats:{} };
+  for(let i=1;i<=5;i++) S.stages[i] = { done:false, qs:null, idx:0, correct:0, stars:0, bonus:0 };
+  ORDER.forEach(t=>S.stats[t]={c:0,t:0});
+  shownScore = 0;
+}
+newState("");
+
+/* =====================================================
+   تصاویر (SVG)
+===================================================== */
+function explorerSVG(){ return `<svg viewBox="0 0 140 190" class="explorer" role="img" aria-label="کاوشگر جوان">
+<defs><linearGradient id="exV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f82ff"/><stop offset="1" stop-color="#1e46c8"/></linearGradient></defs>
+<ellipse cx="70" cy="184" rx="40" ry="6" fill="rgba(0,0,0,.2)"/>
+<rect x="30" y="84" width="80" height="72" rx="18" fill="#ff8a1f"/>
+<rect x="44" y="132" width="52" height="20" rx="8" fill="#e56f0a"/>
+<rect x="48" y="146" width="18" height="32" rx="8" fill="#2a2f66"/><rect x="74" y="146" width="18" height="32" rx="8" fill="#2a2f66"/>
+<rect x="42" y="172" width="28" height="12" rx="6" fill="#5b3a1e"/><rect x="70" y="172" width="28" height="12" rx="6" fill="#5b3a1e"/>
+<rect x="42" y="82" width="56" height="70" rx="20" fill="url(#exV)"/>
+<rect x="64" y="86" width="12" height="62" rx="6" fill="#ffd23f" opacity=".9"/>
+<rect x="26" y="90" width="18" height="46" rx="9" fill="#4f82ff" transform="rotate(12 35 90)"/>
+<circle cx="32" cy="139" r="9" fill="#f6c9a0"/>
+<g class="wave"><rect x="96" y="88" width="18" height="44" rx="9" fill="#4f82ff" transform="rotate(-35 105 92)"/><circle cx="121" cy="84" r="9" fill="#f6c9a0"/></g>
+<circle cx="70" cy="58" r="28" fill="#f6c9a0"/>
+<path d="M43 54 q3 -28 27 -28 q24 0 27 28 q-10 -13 -27 -13 q-17 0 -27 13z" fill="#3a2414"/>
+<ellipse cx="70" cy="36" rx="42" ry="9" fill="#d9a23a"/>
+<path d="M43 36 q2 -26 27 -26 q25 0 27 26z" fill="#f2bf4a"/>
+<rect x="43" y="28" width="54" height="7" fill="#d8402f"/>
+<circle cx="59" cy="60" r="3.8" fill="#1b1b3a"/><circle cx="81" cy="60" r="3.8" fill="#1b1b3a"/>
+<circle cx="60" cy="59" r="1.3" fill="#fff"/><circle cx="82" cy="59" r="1.3" fill="#fff"/>
+<path d="M59 72 q11 11 22 0" stroke="#1b1b3a" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+<circle cx="51" cy="70" r="4.5" fill="#ff9a8a" opacity=".6"/><circle cx="89" cy="70" r="4.5" fill="#ff9a8a" opacity=".6"/>
+</svg>`; }
+
+function starPts(cx,cy,R,r){ let p=[]; for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, rad=i%2?r:R; p.push((cx+rad*Math.cos(a)).toFixed(1)+","+(cy+rad*Math.sin(a)).toFixed(1)); } return p.join(" "); }
+function starSVG(on=true){ return `<svg viewBox="0 0 64 64" class="${on?"":"off"}"><polygon points="${starPts(32,34,28,12)}" fill="#ffd23f" stroke="#e59a00" stroke-width="4" stroke-linejoin="round"/><polygon points="${starPts(32,34,14,6)}" fill="#fff2a8" opacity=".7"/></svg>`; }
+
+let medalUid = 0;
+function medalSVG(c1,c2,symbol){ const id="mg"+(++medalUid); return `<svg viewBox="0 0 160 210" class="medal" role="img" aria-label="مدال">
+<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+<path d="M42 0 L82 78 L58 80 L22 0z" fill="#e23d3d"/><path d="M118 0 L78 78 L102 80 L138 0z" fill="#2a5bff"/>
+<circle cx="80" cy="132" r="66" fill="url(#${id})" stroke="#fff" stroke-width="6"/>
+<circle cx="80" cy="132" r="50" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="4" stroke-dasharray="3 7" stroke-linecap="round"/>
+<polygon points="${starPts(80,132,34,14)}" fill="#fff" opacity=".95"/>
+<text x="80" y="143" text-anchor="middle" font-size="30" font-weight="900" fill="${c2}" style="font-family:inherit">${symbol}</text>
+</svg>`; }
+
+function chestSVG(){ return `<svg viewBox="0 0 160 130" class="chest" id="chestSvg" aria-hidden="true">
+<g class="glow"><circle cx="80" cy="50" r="62" fill="rgba(255,226,122,.55)"/><circle cx="80" cy="50" r="40" fill="rgba(255,255,255,.55)"/></g>
+<g class="loot"><polygon points="${starPts(52,42,13,5)}" fill="#ffd23f"/><polygon points="${starPts(80,30,16,6)}" fill="#ffe27a"/><polygon points="${starPts(110,44,13,5)}" fill="#ffd23f"/><circle cx="66" cy="56" r="8" fill="#ff8a1f"/><circle cx="96" cy="58" r="8" fill="#16c7c0"/></g>
+<rect x="20" y="62" width="120" height="58" rx="9" fill="#8a4b1d"/><rect x="20" y="62" width="120" height="12" fill="#6e3913"/>
+<rect x="68" y="62" width="24" height="58" fill="#ffd23f"/>
+<g class="lid"><path d="M18 62 q0 -46 62 -46 q62 0 62 46z" fill="#a85a24"/><rect x="68" y="18" width="24" height="44" fill="#ffd23f"/><path d="M30 56 q4 -28 40 -34" stroke="rgba(255,255,255,.3)" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<circle cx="80" cy="84" r="9" fill="#ffefa0" stroke="#c9961a" stroke-width="3"/><rect x="77" y="84" width="6" height="12" rx="2" fill="#c9961a"/>
+</svg>`; }
+
+/* ----- صحنه‌ی هر سرزمین ----- */
+function tree(x,y,s){ return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-5" y="0" width="10" height="36" rx="4" fill="#7a4a21"/><circle cx="0" cy="-8" r="26" fill="#12924f"/><circle cx="-17" cy="8" r="19" fill="#1fbf6b"/><circle cx="17" cy="8" r="19" fill="#1fbf6b"/><circle cx="0" cy="2" r="18" fill="#2dd47c"/></g>`; }
+function sceneSVG(k){
+  const open=`<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">`;
+  if(k==="khabari") return open+`
+<defs><linearGradient id="skK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe3ff"/><stop offset="1" stop-color="#dcffe9"/></linearGradient></defs>
+<rect width="400" height="240" fill="url(#skK)"/>
+<circle cx="330" cy="52" r="44" fill="rgba(255,236,120,.45)"/><circle cx="330" cy="52" r="28" fill="#ffe066"/>
+<path d="M0 160 Q100 110 200 156 T400 140 V240H0z" fill="#3cc47c"/>
+${tree(60,118,.9)}${tree(130,128,.7)}${tree(300,112,1)}${tree(360,134,.75)}
+<path d="M0 205 Q120 165 240 205 T400 192 V240H0z" fill="#1f9d5c"/>
+${tree(30,170,1.15)}${tree(350,176,1.2)}
+<g transform="translate(200 150)"><rect x="-4" y="0" width="8" height="70" fill="#7a4a21"/><rect x="-52" y="-20" width="104" height="52" rx="12" fill="#f3d58b" stroke="#a9742c" stroke-width="5"/><text x="0" y="14" text-anchor="middle" font-size="32" font-weight="900" fill="#0e7a45" style="font-family:inherit">خبر!</text></g>
+<g fill="#fff" opacity=".9"><ellipse cx="90" cy="40" rx="30" ry="10"/><ellipse cx="112" cy="32" rx="22" ry="9"/></g></svg>`;
+  if(k==="porseshi") return open+`
+<defs><linearGradient id="skP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1f7a"/><stop offset="1" stop-color="#4b3ac2"/></linearGradient></defs>
+<rect width="400" height="240" fill="url(#skP)"/>
+<g fill="#fff"><circle cx="40" cy="40" r="2.4"/><circle cx="110" cy="24" r="2"/><circle cx="170" cy="60" r="2.6"/><circle cx="270" cy="30" r="2"/><circle cx="350" cy="80" r="2.6"/><circle cx="60" cy="100" r="2"/></g>
+<circle cx="338" cy="44" r="26" fill="#fff6c9"/><circle cx="348" cy="38" r="22" fill="#2a2f9a"/>
+<rect x="150" y="110" width="100" height="100" fill="#3d63e8"/>
+<rect x="110" y="86" width="44" height="124" fill="#2f52d1"/><rect x="246" y="86" width="44" height="124" fill="#2f52d1"/>
+<polygon points="104,88 132,40 160,88" fill="#8a4fff"/><polygon points="240,88 268,40 296,88" fill="#8a4fff"/>
+<polygon points="168,112 200,66 232,112" fill="#8a4fff"/>
+<g fill="#ffd23f"><rect x="124" y="108" width="16" height="22" rx="8"/><rect x="260" y="108" width="16" height="22" rx="8"/><rect x="124" y="148" width="16" height="22" rx="8"/><rect x="260" y="148" width="16" height="22" rx="8"/></g>
+<path d="M178 210 V168 q22 -34 44 0 V210z" fill="#14214d"/>
+<path d="M0 210 H400 V240 H0z" fill="#1a2a9a"/>
+<g fill="#ffd23f" font-weight="900" style="font-family:inherit"><text x="60" y="150" font-size="54">؟</text><text x="318" y="170" font-size="60">؟</text><text x="200" y="40" font-size="40" fill="#16c7c0">؟</text><text x="28" y="212" font-size="34" fill="#ff8a1f">؟</text><text x="352" y="120" font-size="30" fill="#ff8a1f">؟</text></g></svg>`;
+  if(k==="atefi") return open+`
+<defs><linearGradient id="skA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset=".55" stop-color="#ffd25a"/><stop offset="1" stop-color="#fff0a6"/></linearGradient></defs>
+<rect width="400" height="240" fill="url(#skA)"/>
+<circle cx="200" cy="130" r="70" fill="rgba(255,255,255,.35)"/><circle cx="200" cy="130" r="48" fill="#fff3a0"/>
+<rect y="150" width="400" height="90" fill="#19a7d8"/>
+<path d="M0 160 q25 -12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V240H0z" fill="#38c1ee"/>
+<ellipse cx="200" cy="200" rx="120" ry="28" fill="#f3d58b"/><ellipse cx="200" cy="194" rx="96" ry="20" fill="#f8e3a8"/>
+<path d="M205 190 q-10 -50 8 -86" stroke="#7a4a21" stroke-width="10" fill="none" stroke-linecap="round"/>
+<g fill="#16a05a"><path d="M213 104 q-50 -22 -70 10 q40 -14 70 -10z"/><path d="M213 104 q50 -26 72 6 q-40 -14 -72 -6z"/><path d="M213 104 q-20 -44 -52 -40 q34 6 52 40z"/><path d="M213 104 q22 -46 56 -38 q-36 6 -56 38z"/></g>
+<circle cx="213" cy="108" r="6" fill="#7a4a21"/>
+<g font-weight="900" style="font-family:inherit"><text x="52" y="70" font-size="52" fill="#fff" stroke="#e63a3a" stroke-width="3">!</text><text x="330" y="86" font-size="46" fill="#fff" stroke="#8a4fff" stroke-width="3">!</text><text x="320" y="190" font-size="40" fill="#ff4b6e">♥</text><text x="40" y="180" font-size="34" fill="#ff4b6e">♥</text></g></svg>`;
+  if(k==="amri") return open+`
+<defs><linearGradient id="skM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a2fd8"/><stop offset="1" stop-color="#16c7c0"/></linearGradient><radialGradient id="pt"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#7dfff6"/><stop offset="1" stop-color="rgba(22,199,192,0)"/></radialGradient></defs>
+<rect width="400" height="240" fill="url(#skM)"/>
+<g fill="#fff" opacity=".8"><circle cx="40" cy="36" r="2"/><circle cx="360" cy="30" r="2.4"/><circle cx="220" cy="22" r="2"/></g>
+<ellipse cx="300" cy="140" rx="48" ry="70" fill="url(#pt)"/><ellipse cx="300" cy="140" rx="36" ry="58" fill="none" stroke="#fff" stroke-width="6"/><ellipse cx="300" cy="140" rx="48" ry="70" fill="none" stroke="#ffd23f" stroke-width="5"/>
+<rect y="196" width="400" height="44" fill="#2a1a78"/><rect y="196" width="400" height="8" fill="#16c7c0"/>
+<rect x="60" y="96" width="70" height="100" rx="8" fill="#e6e9ff"/><rect x="72" y="110" width="46" height="30" rx="6" fill="#14214d"/>
+<text x="95" y="134" text-anchor="middle" font-size="26" font-weight="900" fill="#7dfff6" style="font-family:inherit">!</text>
+<rect x="92" y="54" width="6" height="44" fill="#e6e9ff"/><ellipse cx="95" cy="52" rx="26" ry="10" fill="#ffd23f" transform="rotate(-22 95 52)"/><circle cx="95" cy="52" r="5" fill="#ff4b4b"/>
+<g><rect x="170" y="140" width="76" height="40" rx="10" fill="#ffd23f" stroke="#c28d0f" stroke-width="4"/><text x="208" y="168" text-anchor="middle" font-size="26" font-weight="900" fill="#4a1eab" style="font-family:inherit">برو!</text><rect x="204" y="180" width="8" height="18" fill="#c28d0f"/></g></svg>`;
+  /* final */
+  return open+`
+<defs><linearGradient id="skF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5bff"/><stop offset=".6" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ffd25a"/></linearGradient></defs>
+<rect width="400" height="240" fill="url(#skF)"/>
+<g stroke="rgba(255,255,255,.35)" stroke-width="6"><line x1="200" y1="110" x2="40" y2="0"/><line x1="200" y1="110" x2="120" y2="0"/><line x1="200" y1="110" x2="280" y2="0"/><line x1="200" y1="110" x2="360" y2="0"/></g>
+<g><rect x="20" y="130" width="46" height="110" fill="#22b866"/><rect x="72" y="110" width="40" height="130" fill="#8a4fff"/><rect x="118" y="150" width="50" height="90" fill="#16c7c0"/><rect x="232" y="150" width="50" height="90" fill="#ff4b4b"/><rect x="288" y="104" width="44" height="136" fill="#2a5bff"/><rect x="338" y="136" width="46" height="104" fill="#ffd23f"/></g>
+<rect x="172" y="84" width="56" height="156" rx="6" fill="#fffdf6" stroke="#c28d0f" stroke-width="4"/>
+<polygon points="${starPts(200,64,26,11)}" fill="#ffd23f" stroke="#e59a00" stroke-width="4" stroke-linejoin="round"/>
+<g fill="#ffd23f" opacity=".9"><rect x="186" y="110" width="10" height="14" rx="3"/><rect x="204" y="110" width="10" height="14" rx="3"/><rect x="186" y="136" width="10" height="14" rx="3"/><rect x="204" y="136" width="10" height="14" rx="3"/></g>
+<g fill="#fff" opacity=".8"><rect x="30" y="144" width="8" height="10" rx="2"/><rect x="46" y="144" width="8" height="10" rx="2"/><rect x="80" y="130" width="8" height="10" rx="2"/><rect x="96" y="130" width="8" height="10" rx="2"/><rect x="298" y="120" width="8" height="10" rx="2"/><rect x="314" y="120" width="8" height="10" rx="2"/></g>
+<rect y="226" width="400" height="14" fill="#14214d"/></svg>`;
+}
+
+/* ----- پس‌زمینه‌ی شهر ماجراجویی ----- */
+function buildBg(){
+  let seed=11; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
+  const cols=["#ff8a1f","#ffd23f","#22b866","#8a4fff","#16c7c0","#ff4b4b","#2a5bff"];
+  let b=`<svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice">
+<defs><radialGradient id="sunG"><stop offset="0" stop-color="#fff6a8"/><stop offset=".4" stop-color="rgba(255,214,90,.5)"/><stop offset="1" stop-color="rgba(255,214,90,0)"/></radialGradient></defs>
+<circle cx="980" cy="170" r="190" fill="url(#sunG)"/><circle cx="980" cy="170" r="52" fill="#ffe066"/>`;
+  for(let i=0;i<40;i++) b+=`<circle class="twinkle" cx="${Math.round(rnd()*1200)}" cy="${Math.round(rnd()*260)}" r="${(1+rnd()*1.8).toFixed(1)}" fill="#fff" style="animation-delay:${(rnd()*3).toFixed(1)}s"/>`;
+  b+=`<g class="cloud" opacity=".9"><ellipse cx="150" cy="120" rx="70" ry="22" fill="#fff"/><ellipse cx="190" cy="104" rx="46" ry="22" fill="#fff"/></g>
+<g class="cloud c2" opacity=".85"><ellipse cx="150" cy="210" rx="60" ry="18" fill="#fff"/><ellipse cx="184" cy="196" rx="38" ry="18" fill="#fff"/></g>
+<g class="cloud c3" opacity=".8"><ellipse cx="150" cy="60" rx="54" ry="16" fill="#fff"/><ellipse cx="176" cy="48" rx="34" ry="16" fill="#fff"/></g>`;
+  function layer(op,hmin,hrange,wmin,wrange,yBase,windows){
+    let x=-30, s=`<g opacity="${op}">`;
+    while(x<1230){
+      const w=wmin+rnd()*wrange, h=hmin+rnd()*hrange, c=cols[Math.floor(rnd()*cols.length)];
+      s+=`<rect x="${x.toFixed(0)}" y="${(yBase-h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" rx="8" fill="${c}"/>`;
+      if(rnd()>.55) s+=`<polygon points="${(x+6).toFixed(0)},${(yBase-h).toFixed(0)} ${(x+w/2).toFixed(0)},${(yBase-h-34).toFixed(0)} ${(x+w-6).toFixed(0)},${(yBase-h).toFixed(0)}" fill="rgba(0,0,0,.22)"/>`;
+      if(windows) for(let wy=yBase-h+16; wy<yBase-24; wy+=28) for(let wx=x+10; wx<x+w-16; wx+=22) s+=`<rect x="${wx.toFixed(0)}" y="${wy.toFixed(0)}" width="11" height="15" rx="3" fill="#fff" opacity="${rnd()>.35?.8:.18}"/>`;
+      x+=w+4+rnd()*12;
+    }
+    return s+`</g>`;
+  }
+  b+=layer(.45,90,170,50,50,640,false)+layer(1,110,230,64,64,700,true);
+  b+=`<rect y="670" width="1200" height="40" fill="#1a2a78"/></svg>`;
+  $("#bg").innerHTML=b;
+}
+
+/* =====================================================
+   صدا (Web Audio)
+===================================================== */
+const SND = { fx:true, music:false };
+let AC=null, musicTimer=null, musicStep=0;
+function actx(){
+  if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ AC=null; } }
+  if(AC && AC.state==="suspended") AC.resume();
+  return AC;
+}
+function tone(f,dur,type="sine",vol=.15,delay=0){
+  const c=actx(); if(!c) return;
+  try{
+    const t=c.currentTime+delay, o=c.createOscillator(), g=c.createGain();
+    o.type=type; o.frequency.setValueAtTime(f,t);
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.02); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+.05);
+  }catch(e){}
+}
+const sfx = {
+  click(){ if(!SND.fx) return; tone(660,.07,"triangle",.08); },
+  correct(){ if(!SND.fx) return; [523,659,784,1047].forEach((f,i)=>tone(f,.22,"triangle",.17,i*.09)); },
+  wrong(){ if(!SND.fx) return; tone(220,.25,"sawtooth",.1); tone(165,.35,"sawtooth",.1,.16); },
+  win(){ if(!SND.fx) return; [523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.28,"triangle",.17,i*.12)); },
+  open(){ if(!SND.fx) return; [392,523,659].forEach((f,i)=>tone(f,.18,"sine",.12,i*.07)); }
+};
+const SCALE=[262,294,330,392,440,523,588,660];
+const MEL=[0,2,4,2,5,4,2,1, 0,2,4,5,7,5,4,2];
+function musicTick(){
+  if(!SND.music) return;
+  const i=MEL[musicStep%MEL.length];
+  tone(SCALE[i],.3,"triangle",.035);
+  if(musicStep%4===0) tone(SCALE[0]/2,.5,"sine",.04);
+  musicStep++;
+}
+function setMusic(on){
+  SND.music=on; $("#btnMusic").setAttribute("aria-pressed",on);
+  clearInterval(musicTimer);
+  if(on){ actx(); musicTimer=setInterval(musicTick,330); }
+}
+function setFx(on){
+  SND.fx=on; $("#btnSound").setAttribute("aria-pressed",on); $("#btnSound").textContent=on?"🔊":"🔇";
+  if(on) sfx.click();
+}
+
+/* =====================================================
+   کاغذ‌پاره‌ها (Confetti)
+===================================================== */
+const cv=$("#confetti"), cx=cv.getContext("2d");
+let parts=[], raf=null;
+function sizeCv(){ cv.width=innerWidth; cv.height=innerHeight; }
+addEventListener("resize",sizeCv); sizeCv();
+function confetti(n=160){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) n=30;
+  const cols=["#ff4b4b","#ffd23f","#22b866","#2a5bff","#8a4fff","#ff8a1f","#16c7c0"];
+  for(let i=0;i<n;i++) parts.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.4,w:7+Math.random()*8,h:10+Math.random()*10,
+    vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,c:cols[Math.floor(Math.random()*cols.length)]});
+  if(!raf) raf=requestAnimationFrame(stepConfetti);
+}
+function stepConfetti(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.vy+=.04; p.r+=p.vr; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle=p.c; cx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cx.restore(); });
+  parts=parts.filter(p=>p.y<cv.height+30);
+  if(parts.length) raf=requestAnimationFrame(stepConfetti); else { raf=null; cx.clearRect(0,0,cv.width,cv.height); }
+}
+
+/* =====================================================
+   رابط عمومی: صفحه‌ها، اعلان، پنجره‌ی تأیید
+===================================================== */
+function show(id){
+  $$(".screen").forEach(s=>s.classList.remove("active"));
+  $("#screen-"+id).classList.add("active");
+  const inGame = id!=="start";
+  $("#btnMap").hidden = !(inGame && id!=="map");
+  $("#btnRestart").hidden = !inGame;
+  window.scrollTo(0,0);
+  S.screen=id;
+}
+let toastT=null;
+function toast(msg){
+  let t=$("#toast"); if(!t){ t=document.createElement("div"); t.id="toast"; t.setAttribute("role","status"); document.body.appendChild(t); }
+  t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>{ t.hidden=true; },2600);
+}
+function confirmBox(msg,yesText,noText,onYes){
+  const m=$("#modal");
+  m.innerHTML=`<div class="dialog" role="alertdialog" aria-modal="true"><h2>مطمئنی؟</h2><p style="font-weight:700;font-size:1.15rem;margin:10px 0 18px">${msg}</p>
+  <div class="row" style="justify-content:center"><button class="btn red" id="cfYes">${yesText}</button><button class="btn green" id="cfNo">${noText}</button></div></div>`;
+  m.hidden=false; $("#cfNo").focus();
+  $("#cfNo").onclick=()=>{ m.hidden=true; };
+  $("#cfYes").onclick=()=>{ m.hidden=true; onYes(); };
+}
+function animNum(el,a,b){
+  const t0=performance.now(), d=600;
+  (function f(t){ const p=Math.min(1,(t-t0)/d); el.textContent=fa(Math.round(a+(b-a)*p)); if(p<1) requestAnimationFrame(f); })(t0);
+}
+function updateScoreEverywhere(animate){
+  const from=shownScore, to=S.score; shownScore=to;
+  ["#hScore","#mScore"].forEach(sel=>{ const el=$(sel); if(animate) animNum(el,from,to); else el.textContent=fa(to); });
+  if(animate){ const ch=$("#chipScore"); ch.classList.remove("pop"); void ch.offsetWidth; ch.classList.add("pop"); }
+  ["#hOk","#mOk"].forEach(s=>$(s).textContent=fa(S.correct));
+  ["#hBad","#mBad"].forEach(s=>$(s).textContent=fa(S.wrong));
+}
+
+/* =====================================================
+   صفحه‌ی شروع
+===================================================== */
+function startGame(){
+  const name=$("#nameInput").value.trim();
+  if(!name){
+    $("#nameErr").textContent="لطفاً اول نام خودت را بنویس.";
+    const r=$("#nameRow"); r.classList.remove("shake"); void r.offsetWidth; r.classList.add("shake");
+    $("#nameInput").focus(); return;
+  }
+  $("#nameErr").textContent="";
+  newState(name);
+  sfx.open(); sfx.correct();
+  openMap();
+}
+
+/* =====================================================
+   نقشه
+===================================================== */
+function stageUnlocked(n){ return n===1 || S.stages[n-1].done; }
+function themeOf(n){ return n<=4 ? TYPES[ORDER[n-1]] : FINAL; }
+function openMap(){
+  $("#mapHello").textContent = `سلام ${S.name}! مأموریت را ادامه بده`;
+  const done=[1,2,3,4,5].filter(n=>S.stages[n].done).length;
+  $("#mapFill").style.width=(done/5*100)+"%";
+  $(".mapbar").setAttribute("aria-valuenow",done);
+  let html="";
+  for(let n=1;n<=5;n++){
+    const T=themeOf(n), st=S.stages[n], locked=!stageUnlocked(n), total=n===5?12:6;
+    const kind = n<=4?ORDER[n-1]:"final";
+    let pips="";
+    for(let i=0;i<total;i++){
+      const q=st.qs&&st.qs[i]; let c="";
+      if(q&&q.chosen) c=q.ok?"ok":"bad";
+      pips+=`<span class="pip ${c}"></span>`;
+    }
+    const answered=st.qs?st.qs.filter(q=>q.chosen).length:0;
+    let status;
+    if(st.done) status=`<span class="stars" aria-label="${fa(st.stars)} ستاره">${"★".repeat(st.stars)}${"☆".repeat(3-st.stars)}</span><span class="tag">${T.badge}</span>`;
+    else if(locked) status=`<span>قفل است؛ مرحله‌ی قبل را کامل کن</span>`;
+    else if(answered>0) status=`<span>${fa(answered)} از ${fa(total)} پاسخ داده شد</span><span class="tag">ادامه</span>`;
+    else status=`<span>آماده‌ی ورود</span><span class="tag">شروع</span>`;
+    html+=`<button class="node ${n===5?"final":""} ${locked?"locked":""} ${st.done?"done":""}" data-n="${n}" style="--c1:${T.c1};--c2:${T.c2}" aria-label="${T.land}">
+      <span class="num">${n===5?"★":fa(n)}</span>
+      <div class="art">${sceneSVG(kind)}</div>
+      <div class="info"><h3>${T.land}</h3><div class="pips" aria-hidden="true">${pips}</div><div class="st">${status}</div></div>
+    </button>`;
+  }
+  $("#nodes").innerHTML=html;
+  $$("#nodes .node").forEach(b=>b.onclick=()=>{
+    const n=+b.dataset.n;
+    if(!stageUnlocked(n)){ b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); sfx.wrong(); toast(n===5?"اول هر چهار سرزمین را نجات بده!":"اول سرزمین قبلی را کامل کن."); return; }
+    if(S.stages[n].done){ toast("این مرحله را قبلاً کامل کرده‌ای. آفرین!"); return; }
+    const st=S.stages[n];
+    if(st.qs && st.qs.some(q=>q.chosen)) { S.n=n; renderQuiz(); show("quiz"); }
+    else openIntro(n);
+  });
+  updateScoreEverywhere(false);
+  show("map");
+}
+
+/* =====================================================
+   معرفی سرزمین
+===================================================== */
+function openIntro(n){
+  const T=themeOf(n), kind=n<=4?ORDER[n-1]:"final";
+  let body;
+  if(n<=4){
+    body=`<h2>${T.icon} ${T.land}</h2><p class="def">${T.story}</p>
+    <p style="font-weight:800">جمله‌ی ${T.label} چیست؟</p><p class="def" style="margin-top:2px">${T.def}</p>
+    <div class="example"><small>مثال</small><p>«${T.ex}»</p></div>
+    <div class="tip">💡 ${T.tip}<br>به معنا و هدف جمله دقت کن، نه فقط به علامت پایان آن.</div>
+    <p style="font-weight:700">در این مرحله ۶ جمله می‌خوانی. چند جمله‌ی ${T.label} لابه‌لای جمله‌های دیگر پنهان شده‌اند؛ نوع هر جمله را درست انتخاب کن.</p>`;
+  } else {
+    body=`<h2>👑 ${T.land}</h2><p class="def">تو هر چهار سرزمین را نجات دادی! حالا آخرین چالش در قلب شهر است.</p>
+    <div class="tip">⚔️ ۱۲ جمله‌ی تازه از هر چهار نوع (خبری، پرسشی، عاطفی و امری) می‌بینی. به معنای جمله دقت کن و پاسخ بده تا فرمانده‌ی بزرگ شهر جمله‌ها شوی!</div>
+    <p style="font-weight:700">جمله‌ها تصادفی انتخاب می‌شوند و هیچ جمله‌ای در این بازی تکرار نمی‌شود.</p>`;
+  }
+  $("#introCard").style.cssText=`--c1:${T.c1};--c2:${T.c2}`;
+  $("#introCard").innerHTML=`<div class="art">${sceneSVG(kind)}</div><div>${body}
+    <div class="row"><button class="btn green big" id="goStage">شروع مرحله</button><button class="btn ghost" id="backMap">بازگشت به نقشه</button></div></div>`;
+  $("#goStage").onclick=()=>startStage(n);
+  $("#backMap").onclick=openMap;
+  show("intro");
+}
+
+/* =====================================================
+   ساخت مرحله و سؤال‌ها
+===================================================== */
+function pick(type,count){
+  const pool=shuffle(BANK.filter(q=>q.type===type && !S.used.has(q.id)));
+  const out=pool.slice(0,count); out.forEach(q=>S.used.add(q.id)); return out;
+}
+function buildStage(n){
+  let qs=[];
+  if(n<=4){ const t=ORDER[n-1]; qs=pick(t,3); ORDER.filter(x=>x!==t).forEach(x=>qs.push(...pick(x,1))); }
+  else ORDER.forEach(x=>qs.push(...pick(x,3)));
+  return shuffle(qs).map(q=>({...q, chosen:null, ok:null}));
+}
+function startStage(n){
+  const st=S.stages[n]; if(!st.qs){ st.qs=buildStage(n); st.idx=0; st.correct=0; }
+  S.n=n; sfx.open(); renderQuiz(); show("quiz");
+}
+
+/* =====================================================
+   صفحه‌ی پرسش
+===================================================== */
+function renderQuiz(){
+  const n=S.n, st=S.stages[n], q=st.qs[st.idx], T=themeOf(n), total=st.qs.length;
+  const scr=$("#screen-quiz"); scr.style.setProperty("--c1",T.c1); scr.style.setProperty("--c2",T.c2);
+  $("#qStage").textContent = n<=4 ? `مرحله ${fa(n)}: ${T.land}` : T.land;
+  const answered=st.qs.filter(x=>x.chosen).length;
+  $("#pFill").style.width=(answered/total*100)+"%";
+  $("#pText").textContent=`سؤال ${fa(st.idx+1)} از ${fa(total)}`;
+  $("#qText").textContent=q.text;
+  $("#burst").innerHTML="";
+  $("#bubble").classList.remove("wrongshake");
+  $$("#answers .ans").forEach(b=>{ b.disabled=false; b.className="ans"; });
+  $("#fb").hidden=true;
+  updateScoreEverywhere(false);
+  if(q.chosen) showFeedback(q,false);
+}
+function answer(choice){
+  const st=S.stages[S.n], q=st.qs[st.idx];
+  if(q.chosen) return;               // جلوگیری از انتخاب چندباره
+  q.chosen=choice; q.ok = (choice===q.type);
+  S.stats[q.type].t++;
+  if(q.ok){ S.score+=10; S.correct++; st.correct++; S.stats[q.type].c++; sfx.correct(); }
+  else { S.wrong++; S.log.push({text:q.text,type:q.type,chosen:choice,exp:q.exp}); sfx.wrong(); }
+  const answered=st.qs.filter(x=>x.chosen).length;
+  $("#pFill").style.width=(answered/st.qs.length*100)+"%";
+  updateScoreEverywhere(true);
+  showFeedback(q,true);
+}
+function showFeedback(q,fresh){
+  const ok=q.ok, fb=$("#fb"), right=TYPES[q.type].label;
+  $$("#answers .ans").forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.t===q.type) b.classList.add("right");
+    else if(b.dataset.t===q.chosen) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  fb.className="fb "+(ok?"ok":"bad");
+  $("#fbIco").textContent= ok?"🌟":"💡";
+  $("#fbTitle").textContent= ok?"آفرین! پاسخ درست بود.":"این بار درست نبود! دوباره یاد بگیر و ادامه بده.";
+  $("#fbAns").innerHTML = ok ? `<span class="pts">+${fa(10)} امتیاز</span>` : `پاسخ درست: جمله‌ی «${right}»`;
+  $("#fbExp").textContent = `چرا؟ این جمله ${right} است؛ ${q.exp}`;
+  const st=S.stages[S.n];
+  $("#btnNext").textContent = st.idx>=st.qs.length-1 ? "پایان مرحله" : "سؤال بعدی";
+  fb.hidden=false;
+  if(fresh){
+    if(ok){ $("#burst").innerHTML=`<div class="okpop">✓</div><div class="floatpts">+${fa(10)}</div>`; confetti(18); }
+    else { const b=$("#bubble"); b.classList.remove("wrongshake"); void b.offsetWidth; b.classList.add("wrongshake"); }
+    setTimeout(()=>{ $("#btnNext").focus({preventScroll:true}); fb.scrollIntoView({behavior:"smooth",block:"nearest"}); },350);
+  }
+}
+function nextQuestion(){
+  const st=S.stages[S.n];
+  if(!st.qs[st.idx].chosen) return;
+  if(st.idx<st.qs.length-1){ st.idx++; renderQuiz(); sfx.click(); }
+  else stageDone(S.n);
+}
+
+/* =====================================================
+   پایان مرحله
+===================================================== */
+function stageDone(n){
+  const st=S.stages[n], T=themeOf(n), total=st.qs.length;
+  st.done=true; st.bonus=n===5?50:20; S.score+=st.bonus;
+  const r=st.correct/total; st.stars = r>=.85?3 : r>=.6?2 : 1;
+  updateScoreEverywhere(true);
+  if(n===5) S.finished=true;
+  const o=$("#overlay");
+  const msg = n===4 ? "چالش نهایی در شهر باز شد!" : n===5 ? "تو شهر جمله‌ها را نجات دادی!" : "سرزمین بعدی باز شد!";
+  o.innerHTML=`<div class="dialog" style="--c2:${T.c2}" role="dialog" aria-modal="true" aria-label="پایان مرحله">
+    <h2>${n===5?"چالش نهایی کامل شد!":"مرحله کامل شد!"}</h2>
+    ${chestSVG()}
+    <div class="starsrow" aria-label="${fa(st.stars)} ستاره از ۳">${[1,2,3].map(i=>starSVG(i<=st.stars)).join("")}</div>
+    <p style="font-weight:800;font-size:1.15rem">${fa(st.correct)} پاسخ درست از ${fa(total)} سؤال</p>
+    <div class="bonus">+${fa(st.bonus)} امتیاز پاداش</div><br>
+    <div class="badge-pill">${T.icon} نشان «${T.badge}»</div>
+    <p style="font-weight:700;margin:10px 0 14px">${msg}</p>
+    <button class="btn green big" id="ovNext">${n===5?"مشاهده‌ی کارنامه":"بازگشت به نقشه"}</button></div>`;
+  o.hidden=false;
+  setTimeout(()=>$("#chestSvg")&&$("#chestSvg").classList.add("open"),150);
+  confetti(n===5?260:150); sfx.win();
+  $("#ovNext").focus();
+  $("#ovNext").onclick=()=>{ o.hidden=true; if(n===5) openFinal(); else openMap(); };
+}
+
+/* =====================================================
+   کارنامه‌ی نهایی
+===================================================== */
+function totals(){ const total=S.correct+S.wrong; const pct= total? Math.round(S.correct/total*100):0; return {total,pct}; }
+function medalOf(p){
+  if(p>=90) return {name:"مدال طلایی",c1:"#ffe27a",c2:"#d89500",sym:"۱",msg:"شگفت‌انگیز بود! تو یک فرمانده‌ی واقعی هستی."};
+  if(p>=75) return {name:"مدال نقره‌ای",c1:"#f1f5ff",c2:"#8e9bb8",sym:"۲",msg:"عالی بود! کمی دیگر تا مدال طلایی فاصله داری."};
+  if(p>=50) return {name:"مدال برنزی",c1:"#ffbb85",c2:"#b4601f",sym:"۳",msg:"خوب بود! با کمی تمرین بیشتر می‌توانی بهتر هم بشوی."};
+  return {name:"نشان تلاشگر",c1:"#a8e6ff",c2:"#3a7bd5",sym:"★",msg:"تلاش تو ارزشمند است! دوباره بازی کن و جمله‌ها را بهتر بشناس."};
+}
+function typeMsg(p){ return p>=80?"این نوع جمله را عالی شناختی.":p>=50?"خوب پیش رفتی؛ یک بار دیگر مرور کن.":"این نوع جمله به تمرین بیشتری نیاز دارد."; }
+function typePct(t){ const s=S.stats[t]; return s.t? Math.round(s.c/s.t*100):0; }
+function openFinal(){
+  const {total,pct}=totals(), M=medalOf(pct);
+  const achs=[...ORDER.map((t,i)=>({T:TYPES[t],done:S.stages[i+1].done})),{T:FINAL,done:S.stages[5].done}];
+  $("#finalCard").innerHTML=`
+  <div class="final-top"><h2>تبریک! مأموریت با موفقیت انجام شد!</h2>
+    <p style="font-size:1.5rem;font-weight:900;color:var(--blue-d)">${esc(S.name)}</p></div>
+  <div class="final-grid">
+    <div class="medalbox">${medalSVG(M.c1,M.c2,M.sym)}<h3>${M.name}</h3><p style="font-weight:700">${M.msg}</p></div>
+    <div class="stats">
+      <div class="stat gold"><b>${fa(S.score)}</b><span>امتیاز کل</span></div>
+      <div class="stat ok"><b>${fa(S.correct)}</b><span>پاسخ درست</span></div>
+      <div class="stat bad"><b>${fa(S.wrong)}</b><span>پاسخ نادرست</span></div>
+      <div class="stat"><b>${fa(total)}</b><span>کل سؤال‌های پاسخ‌داده‌شده</span></div>
+      <div class="stat"><b>${fa(pct)}٪</b><span>درصد پاسخ‌های درست</span></div>
+      <div class="stat gold"><b>${fa(S.stages[1].stars+S.stages[2].stars+S.stages[3].stars+S.stages[4].stars+S.stages[5].stars)}</b><span>ستاره از ${fa(15)}</span></div>
+    </div>
+  </div>
+  <div class="sec-title">نشان‌های تو</div>
+  <div class="achs">${achs.map(a=>`<div class="ach ${a.done?"":"lock"}" style="--c1:${a.T.c1};--c2:${a.T.c2}"><div class="em">${a.T.icon}</div>${a.T.badge}</div>`).join("")}</div>
+  <div class="sec-title">خلاصه‌ی آموزشی: چه جمله‌هایی را خوب شناختی؟</div>
+  <div class="sum">${ORDER.map(t=>{ const T=TYPES[t], s=S.stats[t], p=typePct(t);
+    return `<div class="sumrow" style="--c1:${T.c1};--c2:${T.c2}"><header><span>جمله‌ی ${T.label}</span><span>${fa(s.c)} از ${fa(s.t)}</span></header><div class="bar"><i style="width:${p}%"></i></div><p>${typeMsg(p)}</p></div>`; }).join("")}</div>
+  <div class="row" style="justify-content:center;margin-top:20px">
+    <button class="btn green" id="fAgain">بازی دوباره</button>
+    <button class="btn blue" id="fReview">مشاهده پاسخ‌های اشتباه</button>
+    <button class="btn" id="fPrint">چاپ کارنامه</button>
+  </div>
+  <div style="text-align:center"><div class="credit-plaque"><span>طراح: امید زمانی</span><span>معلم کلاس پنجم</span></div></div>`;
+  $("#fAgain").onclick=()=>{ const nm=S.name; newState(nm); openMap(); toast("ماجراجویی تازه شروع شد!"); };
+  $("#fReview").onclick=openReview;
+  $("#fPrint").onclick=printReport;
+  show("final");
+  if(pct>=50) setTimeout(()=>confetti(200),300);
+}
+
+/* =====================================================
+   مرور پاسخ‌های اشتباه
+===================================================== */
+function openReview(){
+  let html=`<h2 style="font-size:1.7rem;font-weight:900;color:var(--red-d);margin-bottom:12px">پاسخ‌های اشتباه ${esc(S.name)}</h2>`;
+  if(!S.log.length) html+=`<div class="tip" style="font-size:1.2rem">🌟 هیچ پاسخ اشتباهی نداشتی. آفرین، قهرمان!</div>`;
+  else html+=S.log.map(l=>`<div class="rev-item"><div class="s">«${esc(l.text)}»</div>
+    <div class="a">پاسخ تو: <span class="w">${TYPES[l.chosen].label}</span> | پاسخ درست: <span class="r">${TYPES[l.type].label}</span></div>
+    <div class="e">${esc(l.exp)}</div></div>`).join("");
+  html+=`<div class="row"><button class="btn blue" id="rvBack">بازگشت به کارنامه</button></div><div style="text-align:center"><div class="credit-plaque"><span>طراح: امید زمانی</span><span>معلم کلاس پنجم</span></div></div>`;
+  $("#reviewCard").innerHTML=html;
+  $("#rvBack").onclick=openFinal;
+  show("review");
+}
+
+/* =====================================================
+   چاپ کارنامه
+===================================================== */
+function printReport(){
+  const {total,pct}=totals(), M=medalOf(pct);
+  let date=""; try{ date=new Date().toLocaleDateString("fa-IR"); }catch(e){ date=""; }
+  const stageRows=[1,2,3,4,5].map(n=>{ const T=themeOf(n), st=S.stages[n];
+    return `<tr><td>${T.land}</td><td>${st.done?fa(st.correct)+" از "+fa(st.qs.length):"—"}</td><td>${st.done?"★".repeat(st.stars)+"☆".repeat(3-st.stars):"—"}</td><td>${st.done?T.badge:"—"}</td></tr>`; }).join("");
+  const typeRows=ORDER.map(t=>{ const s=S.stats[t], p=typePct(t); return `<tr><td>جمله‌ی ${TYPES[t].label}</td><td>${fa(s.c)} از ${fa(s.t)}</td><td>${fa(p)}٪</td><td>${typeMsg(p)}</td></tr>`; }).join("");
+  const wrongRows = S.log.length ? S.log.map((l,i)=>`<tr><td>${fa(i+1)}</td><td>${esc(l.text)}</td><td>${TYPES[l.chosen].label}</td><td>${TYPES[l.type].label}</td></tr>`).join("")
+    : `<tr><td colspan="4">پاسخ اشتباهی ثبت نشده است.</td></tr>`;
+  $("#printReport").innerHTML=`
+  <h1>کارنامه‌ی «مأموریت نجات شهر جمله‌ها»</h1>
+  <div class="meta"><span>نام دانش‌آموز: ${esc(S.name)}</span><span>تاریخ: ${date}</span></div>
+  <div class="meta"><span>درس: فارسی پنجم ابتدایی (انواع جمله)</span></div>
+  <div class="big">${M.name} — ${fa(pct)}٪ پاسخ درست — ${fa(S.score)} امتیاز</div>
+  <table><tr><th>امتیاز کل</th><th>پاسخ درست</th><th>پاسخ نادرست</th><th>کل سؤال‌ها</th><th>درصد</th></tr>
+  <tr><td>${fa(S.score)}</td><td>${fa(S.correct)}</td><td>${fa(S.wrong)}</td><td>${fa(total)}</td><td>${fa(pct)}٪</td></tr></table>
+  <h2>مرحله‌ها و نشان‌ها</h2>
+  <table><tr><th>مرحله</th><th>پاسخ درست</th><th>ستاره</th><th>نشان</th></tr>${stageRows}</table>
+  <h2>خلاصه‌ی آموزشی به تفکیک نوع جمله</h2>
+  <table><tr><th>نوع جمله</th><th>پاسخ درست</th><th>درصد</th><th>توضیح</th></tr>${typeRows}</table>
+  <h2>پاسخ‌های اشتباه</h2>
+  <table><tr><th>ردیف</th><th>جمله</th><th>پاسخ دانش‌آموز</th><th>پاسخ درست</th></tr>${wrongRows}</table>
+  <div class="cr">طراح: امید زمانی — معلم کلاس پنجم</div>`;
+  setTimeout(()=>window.print(),120);
+}
+
+/* =====================================================
+   رویدادها
+===================================================== */
+function init(){
+  buildBg();
+  $$("[data-explorer]").forEach(el=>el.innerHTML=explorerSVG());
+  $("#btnStart").onclick=startGame;
+  $("#nameInput").addEventListener("keydown",e=>{ if(e.key==="Enter") startGame(); });
+  $("#nameInput").addEventListener("input",()=>{ $("#nameErr").textContent=""; });
+  $$("#answers .ans").forEach(b=>b.addEventListener("click",()=>answer(b.dataset.t)));
+  $("#btnNext").onclick=nextQuestion;
+  $("#btnMap").onclick=()=>{ sfx.click(); openMap(); };
+  $("#btnRestart").onclick=()=>confirmBox("همه‌ی امتیازها و پیشرفت تو پاک می‌شود و بازی از اول شروع می‌شود.","بله، از اول","نه، ادامه می‌دهم",()=>{
+    const nm=S.name; newState(nm); $("#nameInput").value=nm; $("#overlay").hidden=true; show("start");
+  });
+  $("#btnSound").onclick=()=>setFx(!SND.fx);
+  $("#btnMusic").onclick=()=>setMusic(!SND.music);
+  document.addEventListener("click",e=>{ if(e.target.closest(".btn,.node")) sfx.click(); });
+  document.addEventListener("keydown",e=>{
+    if(!$("#screen-quiz").classList.contains("active")||!$("#overlay").hidden||!$("#modal").hidden) return;
+    const m={"1":0,"2":1,"3":2,"4":3,"۱":0,"۲":1,"۳":2,"۴":3}[e.key];
+    if(m!==undefined){ const b=$$("#answers .ans")[m]; if(b&&!b.disabled) answer(b.dataset.t); }
+  });
+  $("#nameInput").focus();
+}
+init();
+</script>
+</body>
+</html>
